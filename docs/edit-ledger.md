@@ -859,3 +859,10 @@ commits. Hashes below were backfilled for commits made before the ledger existed
 - The background field glyphs are 20% lighter (`FIELD_LIGHT` 0.8 in `scripts/hero-glyph-field.py`, both layers), and the coloured spread's tint is down from 0.7 to 0.6 (`app/lanes-home.css`), so the figure stands out more. The figure itself is unchanged.
 - Provisional: committed locally; waiting for Dat's go-ahead to push.
 - Why: Dat, Nov 21 ("make the glyph's lighter slightly? to emphasize the figure more").
+
+### 2026-11-21 · Hero field: scattered glyphs lighter, sparser and more scattered (local, not pushed) (`home-04-lanes` only)
+- The scattered glyphs are 30% lighter, coloured ones included (`SCATTER_LIGHT` 0.7).
+- They are about a third sparser (`SPARSE_KEEP` 0.15 below the rectangle, `LEFT_KEEP` 0.14 on the left), and the ones below the rectangle scatter further off the grid as they fall.
+- The solid rectangle and the figure are unchanged.
+- Provisional: committed locally; waiting for Dat's go-ahead to push.
+- Why: Dat, Nov 21 ("can the scattered glyphs also be 30% lighter? and more fragmentend and scattered? (less dense)").
