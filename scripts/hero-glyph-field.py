@@ -274,7 +274,8 @@ for j,y in enumerate(np.arange(-SP,HU+SP,SP)):
 yy,xx=np.mgrid[0:H_,0:W_].astype(np.float32)/S; xs_=xx-DX
 left=1.0   # Nov 17: even field; the waterfall mask in app/lanes-home.css sets its shape (was lighter towards the copy)
 halo=HALO_MIN+(1-HALO_MIN)*ss(nd.distance_transform_edt(Mf<=0.5)/S/HALO)
-B=np.clip((0.17*left*halo*(1-M)+(0.17+FIG_STRENGTH*(Bf-0.17))*M)*0.85*GAIN,0,1)
+FIELD_LIGHT=0.8   # Nov 21 (Dat): field glyphs 20% lighter so the figure stands out more
+B=np.clip((0.17*FIELD_LIGHT*left*halo*(1-M)+(0.17+FIG_STRENGTH*(Bf-0.17))*M)*0.85*GAIN,0,1)
 BONE=np.array([242,236,220.])
 amt=np.clip(A*B*np.where(AC>0.05,np.where(M>0.5,FIG_COLOUR_BOOST*1.9,1.9),1.0),0,1)
 # Shading models the body: figure glyphs are at least SHADE_MIN strong, and darken towards ink where the tone is deep.

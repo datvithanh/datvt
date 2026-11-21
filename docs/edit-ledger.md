@@ -854,3 +854,8 @@ commits. Hashes below were backfilled for commits made before the ledger existed
 - Inside the solid rectangle, the bottom three glyph rows now start to come apart: about 5%, 30% and 55% of their glyphs are gone, top row to bottom. The rest are loosened by up to 4 units, so none crosses the rectangle's edges. This leads into the sparse spread below (`FRAG_TOP`, `FRAG_LOSS` in `scripts/hero-glyph-field.py`). The figure is unchanged.
 - Provisional: committed locally; waiting for Dat's go-ahead to push.
 - Why: Dat, Nov 20 ("add fragmentation happening gradually in the last (bottom) 2-3 rows").
+
+### 2026-11-21 · Hero field: lighter field glyphs (local, not pushed) (`home-04-lanes` only)
+- The background field glyphs are 20% lighter (`FIELD_LIGHT` 0.8 in `scripts/hero-glyph-field.py`, both layers), and the coloured spread's tint is down from 0.7 to 0.6 (`app/lanes-home.css`), so the figure stands out more. The figure itself is unchanged.
+- Provisional: committed locally; waiting for Dat's go-ahead to push.
+- Why: Dat, Nov 21 ("make the glyph's lighter slightly? to emphasize the figure more").
