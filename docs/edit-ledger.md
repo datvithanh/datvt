@@ -872,3 +872,8 @@ commits. Hashes below were backfilled for commits made before the ledger existed
 - The solid rectangle's bottom edge moves to the nearest gap between glyph rows on the new grid (y 862.96, was 853.3). The left spread starts three rows above it (785.68). The cut's and the colour columns' snapping in `app/lanes-home.css` use the new grid pitch (25.76 units).
 - Provisional: committed locally; waiting for Dat's go-ahead to push.
 - Why: Dat, Nov 24 ("scale the entire field down, the figure is too large. and expand the field").
+
+### 2026-11-24 · Hero field: figure centred in the solid rectangle (local, not pushed) (`home-04-lanes` only)
+- The figure is now centred top to bottom in the solid rectangle (y 0 to 862.96), with about 127 units of field above the head and below the seat. Before, it was 178 above and 77 below. It stays centred under the Resources/Media gap.
+- Provisional: committed locally; waiting for Dat's go-ahead to push.
+- Why: Dat, Nov 24 ("centralise the position of the figure more").

@@ -104,11 +104,11 @@ BOTTOM_LEN=230            # and runs over this distance
 BOTTOM_KEEP=0.05          # share of glyphs left at its end
 BOTTOM_DRIFT=22           # how far glyphs drift downwards at its end (units)
 # Scale (Nov 24, Dat: "scale the entire field down, the figure is too large, and expand the field"): the figure, the
-# glyphs and the grid all shrink by FIELD_SCALE, so more of the field fits around a smaller figure. The figure keeps its
-# seat line (y 786) and stays centred under the header's Resources/Media gap.
+# glyphs and the grid all shrink by FIELD_SCALE, so more of the field fits around a smaller figure. The figure stays
+# centred under the header's Resources/Media gap.
 FIELD_SCALE=0.8
 _base=TOP+HT
-HT*=FIELD_SCALE; TOP=_base-HT
+HT*=FIELD_SCALE; TOP=(862.96-HT)/2   # Nov 24 (Dat, "centralise"): centred top to bottom in the solid rectangle (y 0 to 862.96)
 SP*=FIELD_SCALE; GS*=FIELD_SCALE
 RELIEF_SOFT*=FIELD_SCALE; RELIEF_LIFT*=FIELD_SCALE; BODY_ROUND*=FIELD_SCALE; SKIRT*=FIELD_SCALE
 RING*=FIELD_SCALE; CROWN*=FIELD_SCALE
