@@ -877,3 +877,10 @@ commits. Hashes below were backfilled for commits made before the ledger existed
 - The figure is now centred top to bottom in the solid rectangle (y 0 to 862.96), with about 127 units of field above the head and below the seat. Before, it was 178 above and 77 below. It stays centred under the Resources/Media gap.
 - Provisional: committed locally; waiting for Dat's go-ahead to push.
 - Why: Dat, Nov 24 ("centralise the position of the figure more").
+
+### 2026-11-24 · Hero field: an even, thinner spread (local, not pushed) (`home-04-lanes` only)
+- The scattered glyphs are spaced evenly: no two land within 60 units of each other (`SPREAD_GAP`), so there are no clusters or touching pairs.
+- They are also less dense: `SPARSE_KEEP` 0.13 below the rectangle, `LEFT_KEEP` 0.08 on the left, so the left no longer looks heavier than the right.
+- The solid rectangle and the figure are unchanged.
+- Provisional: committed locally; waiting for Dat's go-ahead to push.
+- Why: Dat, Nov 24 ("can the spread be more even, and also less dense?").

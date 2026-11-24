@@ -194,12 +194,12 @@ def fragment(x,y,u):
 # SPARSE_KEEP, thinning to the left of the old edge line (SIDE_OUT) and downwards below the rectangle (SPARSE_FALL to
 # SPARSE_END). Above SOLID_BOTTOM they only drift left and down, by under 6 units, so none crosses into the rectangle.
 SOLID_BOTTOM=862.96       # the gap between the glyph rows at y 850.08 and 875.84 (grid pitch 25.76 since Nov 24)
-SPARSE_KEEP=0.15          # below the rectangle, at its edge
+SPARSE_KEEP=0.13          # below the rectangle, at its edge
 SIDE_OUT=200
 SPARSE_FALL=300
 SPARSE_END=0.015
 ASH_FADE=0.6             # Nov 19 (Dat, "like ashes"): falling glyphs fade unevenly, up to this much at the bottom
-LEFT_KEEP=0.14           # left of the cut, above the bottom edge (Nov 19: kept low and sparse)
+LEFT_KEEP=0.08           # left of the cut, above the bottom edge (Nov 19: kept low and sparse)
 SPARSE_CLUMP=0.05        # less clumping than the old break-up: no big empty patches
 _rk=np.random.default_rng(11)
 # Nov 20 (Dat): inside the rectangle the bottom three glyph rows (y 772.8, 805, 837.2) fragment gradually: about 5%,
@@ -207,6 +207,8 @@ _rk=np.random.default_rng(11)
 FRAG_TOP=785.68           # three rows above SOLID_BOTTOM
 FRAG_LOSS=0.6
 _rf=np.random.default_rng(13)
+SPREAD_GAP=60              # Nov 24: the closest two scattered glyphs may be (units)
+_spread={}
 SCATTER_LIGHT=0.7        # Nov 21 (Dat): the scattered glyphs 30% lighter
 def sparse(x,y,u):
     # -> (keep, dx, dy, loose) for a field glyph of the sparse layer landing at (x,y); loose (0..1) drives its colour
@@ -218,6 +220,13 @@ def sparse(x,y,u):
     if u>p: return False,0.0,0.0,0.0
     if y<SOLID_BOTTOM: dx=-min(abs(_rk.normal(0,2.4)),4.5); dy=min(abs(_rk.normal(0,2.4)),4.5)
     else: dx=_rk.normal(0,10+26*t); dy=abs(_rk.normal(0,10+32*t))   # ash: scattered well off the grid as it falls
+    # Nov 24 (Dat, "more even"): no glyph lands within SPREAD_GAP of another, so the spread has no clusters or pairs
+    cx_,cy_=int((x+dx)//SPREAD_GAP),int((y+dy)//SPREAD_GAP)
+    for a_ in (-1,0,1):
+        for b_ in (-1,0,1):
+            for (px_,py_) in _spread.get((cx_+a_,cy_+b_),()):
+                if (px_-x-dx)**2+(py_-y-dy)**2<SPREAD_GAP**2: return False,0.0,0.0,0.0
+    _spread.setdefault((cx_,cy_),[]).append((x+dx,y+dy))
     lo=max(ss((y-(SOLID_BOTTOM-40))/80), 1-hx, ss((y-600)/250) if e<0 else 0.0)   # most glyphs below the edge are coloured
     return True,dx,dy,(lo,1-ASH_FADE*t*_rk.random())
 rng=np.random.default_rng(SEED); np.random.seed(3)
