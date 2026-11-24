@@ -866,3 +866,9 @@ commits. Hashes below were backfilled for commits made before the ledger existed
 - The solid rectangle and the figure are unchanged.
 - Provisional: committed locally; waiting for Dat's go-ahead to push.
 - Why: Dat, Nov 21 ("can the scattered glyphs also be 30% lighter? and more fragmentend and scattered? (less dense)").
+
+### 2026-11-24 · Hero field: everything 20% smaller, more field around the figure (local, not pushed) (`home-04-lanes` only)
+- The whole field is 80% of its previous scale: the figure, the glyphs and the grid spacing (`FIELD_SCALE` 0.8 in `scripts/hero-glyph-field.py`). The figure is now 608 units tall instead of 760, sits on the same seat line (y 786), and stays centred under the Resources/Media gap. The same area now holds more rows and columns of field around it.
+- The solid rectangle's bottom edge moves to the nearest gap between glyph rows on the new grid (y 862.96, was 853.3). The left spread starts three rows above it (785.68). The cut's and the colour columns' snapping in `app/lanes-home.css` use the new grid pitch (25.76 units).
+- Provisional: committed locally; waiting for Dat's go-ahead to push.
+- Why: Dat, Nov 24 ("scale the entire field down, the figure is too large. and expand the field").

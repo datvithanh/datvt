@@ -103,7 +103,15 @@ BOTTOM_START=-10          # the bottom break-up starts this far below the seat l
 BOTTOM_LEN=230            # and runs over this distance
 BOTTOM_KEEP=0.05          # share of glyphs left at its end
 BOTTOM_DRIFT=22           # how far glyphs drift downwards at its end (units)
-# ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+# Scale (Nov 24, Dat: "scale the entire field down, the figure is too large, and expand the field"): the figure, the
+# glyphs and the grid all shrink by FIELD_SCALE, so more of the field fits around a smaller figure. The figure keeps its
+# seat line (y 786) and stays centred under the header's Resources/Media gap.
+FIELD_SCALE=0.8
+_base=TOP+HT
+HT*=FIELD_SCALE; TOP=_base-HT
+SP*=FIELD_SCALE; GS*=FIELD_SCALE
+RELIEF_SOFT*=FIELD_SCALE; RELIEF_LIFT*=FIELD_SCALE; BODY_ROUND*=FIELD_SCALE; SKIRT*=FIELD_SCALE
+RING*=FIELD_SCALE; CROWN*=FIELD_SCALE
 
 DX=-XL
 def P(v): return int(round(v*S))
@@ -185,7 +193,7 @@ def fragment(x,y,u):
 # against the stage, so the rectangle keeps its edges at every screen size. The sparse layer: glyphs kept at
 # SPARSE_KEEP, thinning to the left of the old edge line (SIDE_OUT) and downwards below the rectangle (SPARSE_FALL to
 # SPARSE_END). Above SOLID_BOTTOM they only drift left and down, by under 6 units, so none crosses into the rectangle.
-SOLID_BOTTOM=853.3        # the gap between the glyph rows at y 837.2 and 869.4
+SOLID_BOTTOM=862.96       # the gap between the glyph rows at y 850.08 and 875.84 (grid pitch 25.76 since Nov 24)
 SPARSE_KEEP=0.15          # below the rectangle, at its edge
 SIDE_OUT=200
 SPARSE_FALL=300
@@ -196,7 +204,7 @@ SPARSE_CLUMP=0.05        # less clumping than the old break-up: no big empty pat
 _rk=np.random.default_rng(11)
 # Nov 20 (Dat): inside the rectangle the bottom three glyph rows (y 772.8, 805, 837.2) fragment gradually: about 5%,
 # 30% and 55% of their glyphs gone, the rest loosened by up to 4 units.
-FRAG_TOP=756.7
+FRAG_TOP=785.68           # three rows above SOLID_BOTTOM
 FRAG_LOSS=0.6
 _rf=np.random.default_rng(13)
 SCATTER_LIGHT=0.7        # Nov 21 (Dat): the scattered glyphs 30% lighter
@@ -208,7 +216,7 @@ def sparse(x,y,u):
     p=(LEFT_KEEP if y<SOLID_BOTTOM else SPARSE_KEEP*(1-t)+SPARSE_END*t)*hx
     p=float(np.clip(p+SPARSE_CLUMP*clump(x,y)*min(p,1-p)*2,0,1))
     if u>p: return False,0.0,0.0,0.0
-    if y<SOLID_BOTTOM: dx=-min(abs(_rk.normal(0,3)),6); dy=min(abs(_rk.normal(0,3)),6)
+    if y<SOLID_BOTTOM: dx=-min(abs(_rk.normal(0,2.4)),4.5); dy=min(abs(_rk.normal(0,2.4)),4.5)
     else: dx=_rk.normal(0,10+26*t); dy=abs(_rk.normal(0,10+32*t))   # ash: scattered well off the grid as it falls
     lo=max(ss((y-(SOLID_BOTTOM-40))/80), 1-hx, ss((y-600)/250) if e<0 else 0.0)   # most glyphs below the edge are coloured
     return True,dx,dy,(lo,1-ASH_FADE*t*_rk.random())
@@ -253,7 +261,7 @@ for j,y in enumerate(np.arange(-SP,HU+SP,SP)):
         if LAYER=='solid' and FRAG_TOP<y<SOLID_BOTTOM and not M[at(x+wx,y+wy)]>0.5:   # Nov 20: the last rows start to come apart
             tf=ss((y-FRAG_TOP)/(SOLID_BOTTOM-FRAG_TOP))
             if _rf.random()>1-FRAG_LOSS*tf: continue
-            wx+=float(np.clip(_rf.normal(0,2.5*tf),-4,4)); wy+=float(np.clip(_rf.normal(0,2.5*tf),-4,4))   # small: never crosses the rectangle's edges
+            wx+=float(np.clip(_rf.normal(0,2*tf),-3,3)); wy+=float(np.clip(_rf.normal(0,2*tf),-3,3))   # small: never crosses the rectangle's edges
         if LAYER=='sparse' and not M[at(x+wx,y+wy)]>0.5:
             _keep,_dx,_dy,lo=sparse(x+wx,y+wy,u)
             if not _keep: continue

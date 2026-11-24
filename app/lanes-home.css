@@ -258,13 +258,13 @@
   .field-guide .ln-copy{z-index:2}
   /* No clear zone behind the copy (Dat, Nov 17: "text is ok to have glyphs behind"); the waterfall shape alone sets the field. */
   /* Field shape (Dat, Nov 19): two layers in stage units (x −700 to 2500, y −50 to 1200). hero-glyph-field.webp, the
-     whole field, shows inside a rectangle right of the cut through the CE of "PRACTICE" (x 500) and above y 853.3
+     whole field, shows inside a rectangle right of the cut through the CE of "PRACTICE" (x 500) and above y 862.96
      (hero-field-solid.svg); hero-glyph-field-sparse.webp, the spread, shows below and left of it (hero-field-sparse.svg).
      Both masks are placed against the stage, so the rectangle keeps its edges beside the copy and above the phases
      title at every width. The field box sits at min(100vw,1280px) − 140 px − 1553.76 units. */
-  /* The cut sits at stage x 500, snapped to the nearest gap between two glyph columns (grid pitch 32.2 units, a column
+  /* The cut sits at stage x 500, snapped to the nearest gap between two glyph columns (grid pitch 25.76 units, a column
      at field x 1320) so it never slices a glyph; it stays between the C and E. --fcut is where the mask starts. */
-  .ln-hero{--fcut:calc(round(nearest,140px - min(100vw,1280px) + 717.66 * var(--u),32.2 * var(--u)) + 136.1 * var(--u))}
+  .ln-hero{--fcut:calc(round(nearest,140px - min(100vw,1280px) + 720.88 * var(--u),25.76 * var(--u)) + 132.88 * var(--u))}
   .field-guide .ln-art .ln-field{
     -webkit-mask-image:url('/brand/home/hero-field-solid.svg'),linear-gradient(#000 88%,transparent 99%);
     mask-image:url('/brand/home/hero-field-solid.svg'),linear-gradient(#000 88%,transparent 99%);
@@ -278,7 +278,7 @@
 /* Section colours (Dat, Nov 17): glyphs breaking loose from the field take the colour of the phase box below them. The glyphs
    are picked in public/brand/home/hero-glyph-field-tint.webp (scripts/hero-glyph-field.py, FIELD_SPLIT), which masks
    four colour columns drawn over the field. The columns split at the gaps between the phase boxes, measured from the
-   stage like the boxes, and snapped to the gap between two glyph columns (grid pitch 32.2 units, a column at field
+   stage like the boxes, and snapped to the gap between two glyph columns (grid pitch 25.76 units, a column at field
    x 1320) so no glyph is cut in two. Desktop only; phones keep the grey field. */
 .ln-field-tint{display:none}
 @media(max-width:900px){.field-guide .ln-art .ln-field-sparse{display:none}}
@@ -289,9 +289,9 @@
     /* Marigold (Nov 18, Dat): solid under box 1; from there to halfway between the cut and the clay/sage split, half
        the loose glyphs (hero-glyph-field-tint-b.webp, .ln-field-tint-b) stay marigold, so the leftmost columns carry
        some marigold without it taking over. */
-    --g1:calc(round(nearest,40 * var(--u) + var(--pw) + 11 * var(--u) - var(--fl) - 1336.1 * var(--u),32.2 * var(--u)) + 1336.1 * var(--u));
-    --g2:calc(round(nearest,40 * var(--u) + 2 * var(--pw) + 33 * var(--u) - var(--fl) - 1336.1 * var(--u),32.2 * var(--u)) + 1336.1 * var(--u));
-    --g3:calc(round(nearest,40 * var(--u) + 3 * var(--pw) + 55 * var(--u) - var(--fl) - 1336.1 * var(--u),32.2 * var(--u)) + 1336.1 * var(--u));
+    --g1:calc(round(nearest,40 * var(--u) + var(--pw) + 11 * var(--u) - var(--fl) - 1332.88 * var(--u),25.76 * var(--u)) + 1332.88 * var(--u));
+    --g2:calc(round(nearest,40 * var(--u) + 2 * var(--pw) + 33 * var(--u) - var(--fl) - 1332.88 * var(--u),25.76 * var(--u)) + 1332.88 * var(--u));
+    --g3:calc(round(nearest,40 * var(--u) + 3 * var(--pw) + 55 * var(--u) - var(--fl) - 1332.88 * var(--u),25.76 * var(--u)) + 1332.88 * var(--u));
     display:block;position:absolute;pointer-events:none;left:var(--fl);top:0;width:calc(2240 * var(--u));height:calc(1150 * var(--u));
     background:linear-gradient(90deg,var(--marigold) var(--g1),var(--clay) var(--g1) var(--g2),var(--sage) var(--g2) var(--g3),var(--mblue) var(--g3));
     opacity:var(--tint,.6);
@@ -301,7 +301,7 @@
     -webkit-mask-position:0 0,var(--fcut) calc(-50 * var(--u)),0 0;mask-position:0 0,var(--fcut) calc(-50 * var(--u)),0 0;
     -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect}
   .field-guide .ln-art .ln-field-tint-b{
-    --g1:calc(round(nearest,(var(--fcut) + 1200 * var(--u) + var(--g2)) / 2 - 1336.1 * var(--u),32.2 * var(--u)) + 1336.1 * var(--u));
+    --g1:calc(round(nearest,(var(--fcut) + 1200 * var(--u) + var(--g2)) / 2 - 1332.88 * var(--u),25.76 * var(--u)) + 1332.88 * var(--u));
     -webkit-mask-image:url('/brand/home/hero-glyph-field-tint-b.webp'),url('/brand/home/hero-field-sparse.svg'),linear-gradient(#000 88%,transparent 99%);
     mask-image:url('/brand/home/hero-glyph-field-tint-b.webp'),url('/brand/home/hero-field-sparse.svg'),linear-gradient(#000 88%,transparent 99%)}
 }
