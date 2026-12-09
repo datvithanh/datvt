@@ -884,3 +884,10 @@ commits. Hashes below were backfilled for commits made before the ledger existed
 - The solid rectangle and the figure are unchanged.
 - Provisional: committed locally; waiting for Dat's go-ahead to push.
 - Why: Dat, Nov 24 ("can the spread be more even, and also less dense?").
+
+### 2026-12-09 · Discord event banner generator (`home-04-lanes` only)
+- No change to the site. `scripts/discord-event-banners.py` makes Discord event covers; the ten current banners and a blank background are in `docs/brand/discord-event-banners/` (1760 × 704 JPEG, Discord's uncropped 2.5:1 ratio at 2×).
+- One layout: printed-ink background, the event's glyph in marigold, the name in Archivo 800 caps in bone and a Plex Mono label in marigold, centred. No frieze, no corner logo.
+- Events, labels and glyphs live in `scripts/discord-event-banners/events.json`: Illumination (Transmission), Foundation (Opening), Foundations of View (Wisdom), Dialectic (Intellect), Embodied Exertion (Merit), Mini Bootcamp (Entry), Frankly Speaking (Contact), Weekly Debrief (Clarity), Campfire (Community), Basecamp (Path). Glyph SVGs are shared with the hero generator. Needs numpy, scipy, Pillow, cairosvg.
+- Provisional: the labels are placeholders pending Dat's wording; images around the text still to come.
+- Why: Dat, Dec 9.

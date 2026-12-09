@@ -1,0 +1,12 @@
+[
+  {"slug": "illumination",        "name": "Illumination",        "label": "Bootcamp",                   "glyph": "05-transmission"},
+  {"slug": "foundation",          "name": "Foundation",          "label": "Program",                    "glyph": "02-opening"},
+  {"slug": "foundations-of-view", "name": "Foundations of View", "label": "Program",                    "glyph": "12-wisdom"},
+  {"slug": "dialectic",           "name": "Dialectic",           "label": "Cohort D · View refinement", "glyph": "13-intellect"},
+  {"slug": "embodied-exertion",   "name": "Embodied Exertion",   "label": "Cohort BE",                  "glyph": "15-merit"},
+  {"slug": "mini-bootcamp",       "name": "Mini Bootcamp",       "label": "Free · 5 days",              "glyph": "04-entry"},
+  {"slug": "frankly-speaking",    "name": "Frankly Speaking",    "label": "Weekly · Internal podcast",  "glyph": "03-contact"},
+  {"slug": "weekly-debrief",      "name": "Weekly Debrief",      "label": "Weekly · All cohorts",       "glyph": "14-clarity"},
+  {"slug": "campfire",            "name": "Campfire",            "label": "Community",                  "glyph": "17-community"},
+  {"slug": "basecamp",            "name": "Basecamp",            "label": "Fundamentals",               "glyph": "08-path"}
+]
